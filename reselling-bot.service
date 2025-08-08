@@ -1,0 +1,50 @@
+[Unit]
+Description=Reselling-Bot - Vollautomatischer eBay Kleinanzeigen Bot
+Documentation=https://github.com/reselling-bot/docs
+After=network.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/reselling-bot
+Environment=PATH=/opt/reselling-bot/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=PYTHONPATH=/opt/reselling-bot
+Environment=PYTHONUNBUFFERED=1
+
+# Virtual Environment
+ExecStart=/opt/reselling-bot/venv/bin/python /opt/reselling-bot/main.py
+
+# Memory Limits für 1GB VPS
+MemoryMax=750M
+MemoryHigh=600M
+MemorySwapMax=0
+
+# Restart Policy
+Restart=always
+RestartSec=10
+KillMode=mixed
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=reselling-bot
+
+# Security (optional, kann bei Problemen deaktiviert werden)
+# NoNewPrivileges=true
+# PrivateTmp=true
+# ProtectHome=true
+# ProtectSystem=strict
+# ReadWritePaths=/opt/reselling-bot/data /opt/reselling-bot/logs
+
+# Resource Limits
+LimitNOFILE=65536
+LimitNPROC=4096
+
+[Install]
+WantedBy=multi-user.target

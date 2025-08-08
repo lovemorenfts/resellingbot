@@ -1,0 +1,273 @@
+{
+  "products": [
+    {
+      "id": "airpods_pro_1_magsafe",
+      "name": "Apple AirPods Pro 1. Generation (MagSafe)",
+      "category": "audio",
+      "brand": "Apple",
+      "target_profit": 30,
+      "negotiation_tolerance": 1.2,
+      "search_terms": [
+        "AirPods Pro 1",
+        "AirPods Pro MagSafe",
+        "AirPods Pro erste Generation",
+        "AirPods Pro gen 1"
+      ],
+      "exclusion_terms": [
+        "defekt",
+        "kaputt",
+        "wasserschaden",
+        "reparatur",
+        "ersatzteile",
+        "ohne MagSafe",
+        "2019"
+      ],
+      "price_limits": {
+        "max_buy_price": 85,
+        "min_sell_price": 125,
+        "clevertronic_reference": true
+      },
+      "condition_requirements": {
+        "min_condition": "gut",
+        "original_packaging": "preferred",
+        "receipt_required": true
+      },
+      "search_locations": {
+        "max_distance": 50,
+        "preferred_cities": ["Berlin", "Hamburg", "München", "Köln"]
+      },
+      "verification": {
+        "serial_check": true,
+        "apple_coverage_check": true,
+        "authenticity_check": true
+      },
+      "negotiation_hints": {
+        "important_note": "NUR MagSafe-Version akzeptieren (2021)",
+        "reject_if": ["Alte Version ohne MagSafe", "Fehlende Silikontips", "Fake/Replica"],
+        "required_questions": [
+          "Ist es die MagSafe-Version von 2021?",
+          "Sind alle 3 originalen Apple Silikontips (S, M, L) dabei?",
+          "Haben Sie die Rechnung oder ein Foto der Seriennummer?",
+          "Ist es noch originalverpackt?"
+        ],
+        "price_adjustments": {
+          "new_ovp": 50,
+          "used_good": 40
+        },
+        "first_offer": {
+          "new": 35,
+          "used": 25
+        },
+        "max_rounds": 3
+      }
+    },
+    {
+      "id": "airpods_pro_2",
+      "name": "Apple AirPods Pro 2. Generation (Lightning)",
+      "category": "audio",
+      "brand": "Apple",
+      "target_profit": 30,
+      "negotiation_tolerance": 1.2,
+      "search_terms": [
+        "AirPods Pro 2",
+        "AirPods Pro zweite Generation",
+        "AirPods Pro gen 2",
+        "AirPods Pro Lightning"
+      ],
+      "exclusion_terms": [
+        "defekt",
+        "kaputt",
+        "wasserschaden",
+        "reparatur",
+        "ersatzteile",
+        "USB-C"
+      ],
+      "price_limits": {
+        "max_buy_price": 85,
+        "min_sell_price": 125,
+        "clevertronic_reference": true
+      },
+      "condition_requirements": {
+        "min_condition": "gut",
+        "original_packaging": "preferred",
+        "receipt_required": true
+      },
+      "search_locations": {
+        "max_distance": 50,
+        "preferred_cities": ["Berlin", "Hamburg", "München", "Köln"]
+      },
+      "verification": {
+        "serial_check": true,
+        "apple_coverage_check": true,
+        "authenticity_check": true
+      },
+      "negotiation_hints": {
+        "important_note": "NUR Lightning-Version akzeptieren (2022)",
+        "reject_if": ["USB-C Version", "Fehlende Silikontips", "Fake/Replica"],
+        "required_questions": [
+          "Ist es die Lightning-Version (nicht USB-C)?",
+          "Sind alle 3 originalen Apple Silikontips (S, M, L) dabei?",
+          "Haben Sie die Rechnung oder ein Foto der Seriennummer?",
+          "Ist es noch originalverpackt oder gebraucht?"
+        ],
+        "price_adjustments": {
+          "new_ovp": 85,
+          "used_good": 75
+        },
+        "first_offer": {
+          "new": 55,
+          "used": 45
+        },
+        "max_rounds": 3
+      }
+    },
+    {
+      "id": "airpods_pro_2_usbc",
+      "name": "Apple AirPods Pro 2. Generation (USB-C)",
+      "category": "audio",
+      "brand": "Apple",
+      "target_profit": 30,
+      "negotiation_tolerance": 1.2,
+      "search_terms": [
+        "AirPods Pro 2 USB-C",
+        "AirPods Pro USB-C",
+        "AirPods Pro zweite Generation USB-C"
+      ],
+      "exclusion_terms": [
+        "defekt",
+        "kaputt",
+        "wasserschaden",
+        "reparatur",
+        "ersatzteile",
+        "Lightning"
+      ],
+      "price_limits": {
+        "max_buy_price": 75,
+        "min_sell_price": 124,
+        "clevertronic_reference": true
+      },
+      "condition_requirements": {
+        "min_condition": "gut",
+        "original_packaging": "preferred",
+        "receipt_required": true
+      },
+      "search_locations": {
+        "max_distance": 50,
+        "preferred_cities": ["Berlin", "Hamburg", "München", "Köln"]
+      },
+      "verification": {
+        "serial_check": true,
+        "apple_coverage_check": true,
+        "authenticity_check": true
+      },
+      "negotiation_hints": {
+        "important_note": "NUR USB-C Version akzeptieren (2023)",
+        "reject_if": ["Lightning Version", "Fehlende Silikontips", "Fake/Replica"],
+        "required_questions": [
+          "Ist es die USB-C Version (nicht Lightning)?",
+          "Sind alle 3 originalen Apple Silikontips (S, M, L) dabei?",
+          "Haben Sie die Rechnung oder ein Foto der Seriennummer?",
+          "Ist es noch originalverpackt oder gebraucht?"
+        ],
+        "price_adjustments": {
+          "new_ovp": 80,
+          "used_good": 70
+        },
+        "first_offer": {
+          "new": 50,
+          "used": 40
+        },
+        "max_rounds": 3
+      }
+    },
+    {
+      "id": "nintendo_switch_2",
+      "name": "Nintendo Switch 2 (2025)",
+      "category": "gaming",
+      "brand": "Nintendo",
+      "target_profit": 50,
+      "negotiation_tolerance": 1.3,
+      "search_terms": [
+        "Nintendo Switch 2",
+        "Switch 2",
+        "Nintendo Switch 2025",
+        "Switch 2 Konsole"
+      ],
+      "exclusion_terms": [
+        "defekt",
+        "kaputt",
+        "Joy-Con Drift",
+        "reparatur",
+        "ersatzteile",
+        "Lite",
+        "OLED",
+        "V1",
+        "V2",
+        "erste Generation",
+        "alt"
+      ],
+      "price_limits": {
+        "max_buy_price": 300,
+        "min_sell_price": 400,
+        "clevertronic_reference": true
+      },
+      "condition_requirements": {
+        "min_condition": "sehr gut",
+        "original_packaging": "required",
+        "receipt_required": true,
+        "includes_dock": true,
+        "includes_controllers": true
+      },
+      "search_locations": {
+        "max_distance": 100,
+        "preferred_cities": ["Berlin", "Hamburg", "München", "Köln", "Frankfurt"]
+      },
+      "verification": {
+        "serial_check": true,
+        "functionality_test": true,
+        "screen_check": true
+      },
+      "negotiation_hints": {
+        "important_note": "NUR Nintendo Switch 2 (2025) akzeptieren",
+        "reject_if": ["Alte Switch Version", "Joy-Con Drift", "Defekter Bildschirm", "Fehlende Accessories"],
+        "required_questions": [
+          "Ist es wirklich die neue Nintendo Switch 2 von 2025?",
+          "Ist das komplette Zubehör dabei (Dock, Joy-Cons, Netzteil)?",
+          "Funktionieren alle Buttons und Joy-Cons einwandfrei?",
+          "Ist der Bildschirm ohne Kratzer oder Pixelfehler?",
+          "Haben Sie die Originalverpackung und Rechnung?"
+        ],
+        "price_adjustments": {
+          "new_ovp": 300,
+          "used_complete": 280,
+          "used_incomplete": 250
+        },
+        "first_offer": {
+          "new": 200,
+          "used_complete": 180,
+          "used": 160
+        },
+        "max_rounds": 4
+      }
+    }
+  ],
+  "global_settings": {
+    "negotiation_strategy": {
+      "initial_offer_percentage": 65,
+      "increment_percentage": 5,
+      "max_negotiation_rounds": 3,
+      "round_to_nearest": 5
+    },
+    "communication_style": {
+      "politeness_level": "formal",
+      "response_speed": "normal",
+      "follow_up_enabled": true
+    },
+    "risk_assessment": {
+      "seller_reputation_weight": 0.3,
+      "listing_quality_weight": 0.2,
+      "price_reasonableness_weight": 0.2,
+      "communication_quality_weight": 0.3
+    }
+  }
+}

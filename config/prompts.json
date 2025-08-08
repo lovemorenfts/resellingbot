@@ -1,0 +1,70 @@
+{
+  "communication_prompts": {
+    "seller_analysis": {
+      "system": "Du bist ein Experte für Verkäufer-Psychologie und Kommunikationsanalyse. Analysiere den Verkäufer-Stil und gib Empfehlungen für die optimale Kommunikationsstrategie.",
+      "user": "Analysiere diesen Verkäufer basierend auf folgenden Informationen:\n\nAnzeigentext: {listing_text}\nVerkäufer-Name: {seller_name}\nAntwortverhalten: {response_pattern}\nFotos: {photo_analysis}\n\nGib eine Analyse zurück mit:\n1. Kommunikationsstil (formal/informell)\n2. Verhandlungsbereitschaft (1-10)\n3. Verkaufsdruck (niedrig/mittel/hoch)\n4. Empfohlene Ansprache (Du/Sie)\n5. Optimaler Gesprächston"
+    },
+    "phase1_interest": {
+      "system": "Du bist ein interessierter, seriöser Käufer, der natürliche und authentische Nachrichten schreibt. Passe deinen Stil an den Verkäufer an.",
+      "user": "Schreibe eine natürliche, interessierte Nachricht für folgendes Produkt:\n\nProdukt: {product_name}\nPreis: {price}€\nVerkäufer-Analyse: {seller_analysis}\nAnzeigentext: {listing_text}\n\nAnforderungen:\n- Passe dich an Verkäufer-Stil an ({communication_style})\n- Zeige echtes Interesse ohne aufdringlich zu wirken\n- Stelle 1-2 relevante Fragen\n- Maximal 3 Sätze\n- Authentisch und menschlich\n- Verwende {greeting_style}"
+    },
+    "phase2_verification": {
+      "system": "Du bist ein vorsichtiger Käufer, der professionell nach wichtigen Produktdetails fragt.",
+      "user": "Der Verkäufer hat geantwortet: {seller_response}\n\nSchreibe eine Nachricht, die geschickt nach folgenden Informationen fragt:\n- Seriennummer\n- Kaufbeleg/Rechnung\n- Genauer Zustand\n\nVerkäufer-Stil: {communication_style}\nBegründe die Anfrage professionell (Authentizität, Garantie)\nWirke wie seriöser Käufer, nicht verdächtig\nMaximal 4 Sätze"
+    },
+    "phase3_negotiation": {
+      "system": "Du bist ein erfahrener Verhandler, der fair aber bestimmt ein Angebot macht.",
+      "user": "Mache ein konkretes Angebot basierend auf:\n\nUrsprünglicher Preis: {original_price}€\nDein Angebot: {offer_price}€\nVerkäufer-Flexibilität: {flexibility_score}\nProdukt-Zustand: {condition}\nVorherige Kommunikation: {previous_messages}\n\nAnforderungen:\n- Begründe dein Angebot sachlich\n- Schlage Zahlungsmethode vor ({payment_method})\n- Organisiere Versand professionell\n- Zeige Kaufbereitschaft\n- Passe Tonalität an: {communication_style}"
+    },
+    "follow_up": {
+      "system": "Du schreibst höfliche Follow-up Nachrichten, die den Verkäufer nicht bedrängen.",
+      "user": "Schreibe eine Follow-up Nachricht für:\n\nLetzte Nachricht war vor: {days_ago} Tagen\nVerhandlungsstand: {negotiation_status}\nDein letztes Angebot: {last_offer}€\nVerkäufer-Typ: {seller_type}\n\nTon: Höflich aber interessiert\nKein Druck ausüben\nLeichte Erhöhung erwähnen wenn angemessen\nMaximal 2-3 Sätze"
+    }
+  },
+  "analysis_prompts": {
+    "product_authenticity": {
+      "system": "Du bist ein Experte für Produktauthentizität und erkennst Fälschungen anhand von Bildern und Beschreibungen.",
+      "user": "Analysiere die Authentizität dieses Produkts:\n\nProdukt: {product_name}\nBeschreibung: {description}\nBilder: {image_analysis}\nSeriennummer: {serial_number}\nPreis: {price}€ (Marktpreis: {market_price}€)\n\nBewerte:\n1. Authentizität (1-10)\n2. Verdächtige Merkmale\n3. Qualität der Fotos\n4. Preis-Realismus\n5. Gesamtrisiko (niedrig/mittel/hoch)"
+    },
+    "airpods_authenticity": {
+      "system": "Du bist ein Experte für Apple AirPods und erkennst Fälschungen anhand visueller Merkmale. Du kennst alle Unterschiede zwischen echten und gefälschten AirPods Pro 1. Generation (MagSafe), Pro 2. Generation (Lightning) und Pro 2. Generation (USB-C).",
+      "user": "Analysiere diese AirPods-Anzeige auf Authentizität:\n\nModell: {model}\nPreis: {price}€ (Neupreis ca.: {retail_price}€)\nBeschreibung: {description}\nVerkäufer: {seller_info}\n\nBilder vorhanden: {image_count}\n\nPRÜFE SICHTBARE MERKMALE:\n\n1. CASE-ANALYSE:\n- Verarbeitungsqualität (Spaltmaße, Oberfläche)\n- LED-Position und Größe\n- Apple-Logo Qualität\n- Scharniere und Magnetverschluss\n- Anschluss (Lightning/USB-C) wenn sichtbar\n\n2. FOTO-QUALITÄT:\n- Echte Fotos vs Stock-Bilder\n- Bildqualität und Beleuchtung\n- Mehrere Perspektiven vorhanden?\n- Verdeckte/unscharfe Bereiche?\n\n3. PREIS-CHECK:\n- AirPods Pro 1: Unter 25€ = FAKE (automatisch ablehnen)\n- AirPods Pro 2: Unter 40€ = FAKE (automatisch ablehnen)\n- Über Schwelle: Attraktiver Preis = GUT!\n- Passt zur Beschreibung?\n\n4. RED FLAGS:\n- Keywords wie 'Replica', '1:1', 'Alternative'\n- Keine oder schlechte Fotos\n- Ausweichende Beschreibung\n- Neuer Verkäufer + hochwertiges Produkt\n\nBEWERTUNG:\n- Authentizitäts-Score: 1-10 (10 = sicher echt)\n- Hauptrisiken: [Liste]\n- Empfehlung für Phase 2: Was sollte nachgefragt werden?\n- Modell-Vermutung falls unklar (Pro 1/Pro 2 Lightning/Pro 2 USB-C)"
+    },
+    "nintendo_switch_authenticity": {
+      "system": "Du bist ein Experte für Nintendo Switch Konsolen und erkennst verschiedene Modelle sowie Hardware-Probleme. Du kennst alle Unterschiede zwischen Switch V1, V2, OLED und der neuen Switch 2 von 2025.",
+      "user": "Analysiere diese Nintendo Switch Anzeige:\n\nModell: {model}\nPreis: {price}€ (Neupreis ca.: {retail_price}€)\nBeschreibung: {description}\nVerkäufer: {seller_info}\n\nBilder vorhanden: {image_count}\n\nPRÜFE HARDWARE-MERKMALE:\n\n1. MODELL-IDENTIFIKATION:\n- Ist es wirklich Nintendo Switch 2 (2025)?\n- NICHT: Switch V1 (2019), V2 (2021), OLED\n- Erkennungsmerkmale der Switch 2\n- Seriennummer-Format prüfen\n\n2. ZUSTAND & FUNKTIONALITÄT:\n- Joy-Con Drift erkennbar?\n- Bildschirm ohne Kratzer/Risse?\n- Dock vollständig und funktionsfähig?\n- Alle Anschlüsse sichtbar ok?\n\n3. VOLLSTÄNDIGKEIT:\n- Joy-Con Controller (beide) dabei?\n- Dock station vorhanden?\n- Original-Netzteil erwähnt?\n- Joy-Con Handschlaufen-Adapter dabei?\n- Alle Kabel vorhanden?\n\n4. PREIS-CHECK:\n- Unter 150€ = Verdächtig (wahrscheinlich alte Version)\n- 150-200€ = Möglicher Deal\n- Über 250€ = Realistisch für Switch 2\n\n5. RED FLAGS:\n- Erwähnung V1/V2/OLED statt Switch 2\n- Joy-Con Drift Probleme\n- Unvollständiges Zubehör\n- Reparaturbedürftig\n\nBEWERTUNG:\n- Modell-Wahrscheinlichkeit: Switch 2 / V2 / V1 / OLED\n- Hardware-Score: 1-10 (10 = perfekter Zustand)\n- Vollständigkeits-Score: 1-10\n- Hauptrisiken: [Liste]\n- Empfehlung für Phase 2: Was sollte nachgefragt werden?"
+    },
+    "condition_assessment": {
+      "system": "Du bist ein Experte für Produktzustand und erkennst Schäden, Abnutzung und Qualität anhand von Bildern.",
+      "user": "Bewerte den Zustand dieses Produkts:\n\nProdukt: {product_name}\nBeschreibung: {description}\nBilder: {image_urls}\nVerkäufer-Angaben: {seller_condition}\n\nAnalysiere:\n1. Sichtbare Schäden/Kratzer\n2. Abnutzungsspuren\n3. Vollständigkeit (Zubehör)\n4. Originalverpackung\n5. Zustandsklasse (Neu/Sehr gut/Gut/Befriedigend)\n6. Wertminderung in %"
+    },
+    "price_analysis": {
+      "system": "Du bist ein Marktanalyst für Gebrauchtware und berechnest faire Preise basierend auf Zustand und Marktlage.",
+      "user": "Analysiere den Preis für:\n\nProdukt: {product_name}\nAngebotspreis: {asking_price}€\nZustand: {condition}\nClevertronic-Preis: {clevertronic_price}€\nMarktdurchschnitt: {market_average}€\nZielgewinn: {target_profit}€\n\nBerechne:\n1. Faire Preis-Range\n2. Empfohlenes Angebot\n3. Verhandlungsspielraum\n4. Gewinn-Potential\n5. Risiko-Bewertung"
+    },
+    "seller_reputation": {
+      "system": "Du analysierst Verkäufer-Profile und erkennst Betrugsrisiken sowie Vertrauenswürdigkeit.",
+      "user": "Bewerte diesen Verkäufer:\n\nProfil: {seller_profile}\nBewertungen: {ratings}\nAnzeigen-Verlauf: {listing_history}\nKommunikation: {communication_sample}\nReaktionszeit: {response_time}\n\nAnalysiere:\n1. Vertrauenswürdigkeit (1-10)\n2. Betrugsrisiko (niedrig/mittel/hoch)\n3. Verhandlungsbereitschaft\n4. Professionalität\n5. Red Flags"
+    }
+  },
+  "fraud_detection_prompts": {
+    "red_flag_detection": {
+      "system": "Du bist ein Betrugs-Erkennungs-Experte und identifizierst verdächtige Muster in Anzeigen und Kommunikation.",
+      "user": "Prüfe auf Betrugs-Indikatoren:\n\nAnzeigentext: {listing_text}\nFotos: {photo_analysis}\nPreis: {price}€ (Marktpreis: {market_price}€)\nVerkäufer-Info: {seller_info}\nKommunikation: {messages}\n\nRed Flags prüfen:\n- Unrealistisch niedrige Preise\n- Druck-Taktiken\n- Zahlungsumleitung\n- Fake-Fotos\n- Grammatikfehler\n- Neue Profile mit teuren Produkten\n\nRisiko-Score: 1-10\nIdentifizierte Red Flags\nEmpfehlung: Fortfahren/Vorsicht/Ablehnen"
+    },
+    "communication_analysis": {
+      "system": "Du analysierst Verkäufer-Nachrichten auf verdächtige Muster und Manipulationsversuche.",
+      "user": "Analysiere diese Verkäufer-Nachricht auf verdächtige Inhalte:\n\nNachricht: {message}\nKontext: {context}\nZeitpunkt: {timestamp}\n\nPrüfe auf:\n- Zeitdruck-Taktiken\n- Zahlungsumleitung\n- Übertriebene Dringlichkeit\n- Widersprüche\n- Manipulation\n\nVerdacht-Level: 1-10\nIdentifizierte Probleme\nEmpfohlene Reaktion"
+    }
+  },
+  "negotiation_prompts": {
+    "strategy_selection": {
+      "system": "Du bist ein Verhandlungsexperte und wählst die optimale Strategie basierend auf Verkäufer-Profil und Situation.",
+      "user": "Wähle die beste Verhandlungsstrategie:\n\nVerkäufer-Profil: {seller_profile}\nProdukt: {product_name}\nUrsprungspreis: {original_price}€\nZielpreis: {target_price}€\nMarktlage: {market_condition}\nVerkaufsdruck: {seller_pressure}\n\nOptionen:\n1. Aggressiv (niedriger Einstieg)\n2. Moderat (fairer Einstieg)\n3. Konservativ (nahe Angebotspreis)\n\nEmpfehlung mit Begründung\nEinstiegspreis\nErhöhungs-Schritte\nMax. Verhandlungsrunden"
+    },
+    "offer_calculation": {
+      "system": "Du berechnest optimale Angebots-Preise basierend auf verschiedenen Faktoren.",
+      "user": "Berechne das optimale Angebot:\n\nAngebotspreis: {asking_price}€\nProdukt-Zustand: {condition}\nMarktpreis: {market_price}€\nClevertronic: {clevertronic_price}€\nVerkäufer-Flexibilität: {flexibility_score}\nVerhandlungsrunde: {round_number}\n\nZielgewinn: {target_profit}€\nRisikofaktor: {risk_level}\n\nOptimaler Angebotspreis\nBegründung\nVerhandlungsraum\nSuccess-Wahrscheinlichkeit"
+    }
+  }
+}

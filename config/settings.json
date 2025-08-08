@@ -1,0 +1,184 @@
+{
+  "system": {
+    "version": "1.0.0",
+    "environment": "production",
+    "timezone": "Europe/Berlin",
+    "language": "de"
+  },
+  "monitoring": {
+    "clevertronic": {
+      "enabled": true,
+      "check_interval": 10800,
+      "base_url": "https://www.clevertronic.de",
+      "user_agent_rotation": true,
+      "rate_limit_seconds": 3,
+      "retry_attempts": 3,
+      "timeout": 30
+    },
+    "ebay_kleinanzeigen": {
+      "enabled": true,
+      "check_interval": 300,
+      "base_url": "https://www.kleinanzeigen.de",
+      "search_radius": 50,
+      "max_results_per_search": 100,
+      "rate_limit_seconds": 5,
+      "retry_attempts": 3,
+      "timeout": 30
+    },
+    "ebay": {
+      "enabled": true,
+      "check_interval": 300,
+      "base_url": "https://www.ebay.de",
+      "search_types": ["auction", "buy_it_now"],
+      "max_results_per_search": 50,
+      "rate_limit_seconds": 5,
+      "retry_attempts": 3,
+      "timeout": 30
+    }
+  },
+  "selenium": {
+    "headless": true,
+    "window_size": "1920,1080",
+    "options": [
+      "--no-sandbox",
+      "--disable-dev-shm-usage",
+      "--disable-gpu",
+      "--disable-extensions",
+      "--disable-plugins",
+      "--disable-images",
+      "--memory-pressure-off",
+      "--max_old_space_size=512"
+    ],
+    "implicit_wait": 10,
+    "page_load_timeout": 30
+  },
+  "gpt_analysis": {
+    "model": "gpt-4o",
+    "max_tokens": 1000,
+    "temperature": 0.3,
+    "timeout": 30,
+    "image_analysis": {
+      "enabled": true,
+      "max_image_size": 5242880,
+      "supported_formats": ["jpg", "jpeg", "png", "webp"]
+    },
+    "prompt_caching": {
+      "enabled": true,
+      "cache_duration": 3600
+    }
+  },
+  "communication": {
+    "message_generation": {
+      "personalization_level": "high",
+      "formality_adaptation": true,
+      "emoji_usage": "minimal",
+      "length_preference": "medium"
+    },
+    "negotiation": {
+      "initial_offer_strategy": "conservative",
+      "increment_strategy": "gradual",
+      "max_rounds": 3,
+      "timeout_hours": 24
+    },
+    "follow_up": {
+      "enabled": true,
+      "intervals": [24, 72, 168],
+      "max_attempts": 3
+    }
+  },
+  "telegram": {
+    "rich_messages": true,
+    "inline_buttons": true,
+    "image_preview": true,
+    "notification_types": {
+      "new_deal": true,
+      "negotiation_success": true,
+      "system_alerts": false,
+      "daily_summary": true
+    },
+    "quiet_hours": {
+      "enabled": true,
+      "start": "22:00",
+      "end": "08:00"
+    }
+  },
+  "database": {
+    "type": "sqlite",
+    "path": "data/reselling.db",
+    "connection_timeout": 30,
+    "journal_mode": "WAL",
+    "synchronous": "NORMAL",
+    "cache_size": 262144,
+    "mmap_size": 268435456,
+    "backup": {
+      "enabled": true,
+      "interval": 86400,
+      "retention_days": 30
+    }
+  },
+  "memory_management": {
+    "max_usage_mb": 800,
+    "check_interval": 300,
+    "cleanup_threshold": 80,
+    "gc_interval": 600,
+    "chrome_restart_threshold": 90
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "max_file_size": 10485760,
+    "backup_count": 3,
+    "handlers": {
+      "file": true,
+      "console": true,
+      "telegram": false
+    }
+  },
+  "security": {
+    "encryption": {
+      "enabled": true,
+      "algorithm": "AES-256"
+    },
+    "rate_limiting": {
+      "enabled": true,
+      "max_requests_per_minute": 60
+    },
+    "proxy": {
+      "enabled": false,
+      "rotation_interval": 300,
+      "timeout": 10
+    }
+  },
+  "health_monitoring": {
+    "enabled": true,
+    "check_interval": 300,
+    "endpoints": {
+      "database": true,
+      "telegram": true,
+      "openai": true,
+      "selenium": true,
+      "memory": true
+    },
+    "alerts": {
+      "email": true,
+      "telegram": true,
+      "retry_interval": 900
+    }
+  },
+  "performance": {
+    "parallel_processing": {
+      "enabled": true,
+      "max_workers": 4
+    },
+    "caching": {
+      "enabled": true,
+      "ttl": 3600,
+      "max_size": 1000
+    },
+    "optimization": {
+      "lazy_loading": true,
+      "batch_processing": true,
+      "connection_pooling": true
+    }
+  }
+}
